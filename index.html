@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПроМнем — Студия массажа тела на Попова, 2 | Екатеринбург</title>
+  <meta name="description" content="Студия массажа ПроМнем в центре Екатеринбурга (ул. Попова, 2). Рейтинг 5.0 на 2ГИС (42 отзыва). Расслабляющий, спортивный, антицеллюлитный и лимфодренажный массаж от 30 до 120 минут — единая честная цена от 1 200 ₽." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D1116;
+      --panel: #151B23;
+      --panel-2: #1C242F;
+      --ink: #F2F5F8;
+      --muted: #93A0AE;
+      --lime: #C4F249;
+      --lime-dk: #A9D92E;
+      --line: rgba(242, 245, 248, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    /* Industrial-Clean Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 17, 22, 0.90); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-in { display: flex; justify-content: space-between; align-items: center; height: 70px; gap: 16px; }
+    .logo {
+      font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.06em;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .logo-mark { width: 12px; height: 12px; background: var(--lime); display: inline-block; }
+    .nav { display: none; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .nav a:hover { color: var(--lime); }
+    @media (min-width: 820px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      background: var(--lime); color: #0D1116; border: 1px solid var(--lime); transition: 0.16s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--lime-dk); border-color: var(--lime-dk); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    /* High-Impact Kinetic Hero */
+    .hero {
+      padding: 68px 0 64px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 85% 15%, rgba(196, 242, 73, 0.10), transparent 44%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--lime); margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif; font-size: clamp(44px, 7vw, 80px);
+      line-height: 0.96; margin: 0 0 22px; font-weight: 600; text-transform: uppercase;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero p { margin: 0 0 32px; color: var(--muted); font-size: 16px; max-width: 520px; }
+
+    /* Interactive Quick Price Console inside Hero */
+    .console {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+    }
+    .console-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+    .dur-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 22px; }
+    .dp {
+      padding: 11px 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: center; transition: 0.15s;
+    }
+    .dp:hover { border-color: var(--lime); }
+    .dp.active { background: var(--lime); border-color: var(--lime); color: #0D1116; }
+    .console-readout {
+      display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    .console-price { font-family: 'Oswald', sans-serif; font-size: 46px; line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
+    .console-note { font-size: 13px; color: var(--muted); }
+
+    /* 4 Techniques Grid */
+    .sec { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 34px; }
+    .sec-head h2 { font-family: 'Oswald', sans-serif; font-size: clamp(32px, 4.5vw, 48px); line-height: 1; margin: 0; text-transform: uppercase; }
+
+    .tech-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .tech-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tech-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: border-color 0.18s;
+    }
+    .tech-card:hover { border-color: var(--lime); }
+    .t-num { font-family: 'Oswald', sans-serif; font-size: 15px; color: var(--lime); letter-spacing: 0.12em; }
+    .tech-card h3 { font-family: 'Oswald', sans-serif; font-size: 28px; margin: 6px 0 10px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .tech-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .t-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+    .t-price { font-family: 'Oswald', sans-serif; font-size: 26px; color: var(--ink); }
+
+    /* Full Transparent Price Matrix Table */
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); background: var(--panel-2); }
+    tr:last-child td { border-bottom: none; }
+    td.num { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--lime); }
+    td.name { font-weight: 600; font-size: 15.5px; }
+
+    /* Contact Block */
+    .contact-sec { padding: 68px 0 92px; }
+    @media (min-width: 768px) { .contact-sec { padding-bottom: 64px; } }
+    .c-box {
+      background: var(--panel); border: 1px solid var(--lime); border-radius: 20px; padding: 36px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .mob-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(13,17,22,0.96); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px;
+    }
+    .mob-bar .btn { flex: 1; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap h-in">
+      <a href="#top" class="logo"><span class="logo-mark"></span>ПРОМНЕМ</a>
+      <nav class="nav">
+        <a href="#techniques">4 техники</a>
+        <a href="#matrix">Таблица цен</a>
+        <a href="#contacts">Попова, 2</a>
+      </nav>
+      <a href="tel:+79937758455" class="btn btn-sm">+7 (993) 775-84-55</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <a href="https://2gis.ru/ekaterinburg/firm/70000001115592360" target="_blank" rel="noopener" class="kicker">★ 5.0 на 2ГИС · 42 отзыва · Центр, ул. Попова, 2</a>
+          <h1>Сильный массаж <span>без лишней воды</span></h1>
+          <p>
+            Единая честная цена на любую из 4 техник — платите только за время сеанса.
+            Снимаем зажимы после тренировок и офиса, разгоняем лимфу и возвращаем телу лёгкость.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="tel:+79937758455" class="btn">Позвонить и записаться</a>
+            <a href="#matrix" class="btn btn-ghost">Вся сетка цен</a>
+          </div>
+        </div>
+
+        <div class="console">
+          <div class="console-lbl">Выберите длительность сеанса (единая цена на все 4 вида)</div>
+          <div class="dur-pills" id="durPills">
+            <button type="button" class="dp" data-m="30" data-p="1 200 ₽" data-t="Экспресс-проработка одной проблемной зоны: спина, шея или ноги">30 мин</button>
+            <button type="button" class="dp" data-m="45" data-p="1 800 ₽" data-t="Глубокая работа со спиной, поясницей и шейно-воротниковой зоной">45 мин</button>
+            <button type="button" class="dp active" data-m="60" data-p="2 100 ₽" data-t="Оптимальный формат для полноценного массажа всего тела">60 мин</button>
+            <button type="button" class="dp" data-m="90" data-p="2 500 ₽" data-t="Детальная проработка всего тела без спешки — самый выгодный баланс">90 мин</button>
+            <button type="button" class="dp" data-m="120" data-p="3 100 ₽" data-t="Максимальная 2-часовая перезагрузка и глубокое восстановление мышц">120 мин</button>
+          </div>
+          <div class="console-readout">
+            <div>
+              <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);" id="cDur">Любая техника · 60 минут</div>
+              <div class="console-price" id="cPrice">2 100 ₽</div>
+            </div>
+            <a href="tel:+79937758455" class="btn btn-sm">Забронировать</a>
+          </div>
+          <div class="console-note" id="cDesc">Оптимальный формат для полноценного массажа всего тела</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="techniques">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Специализация студии</div>
+            <h2>4 техники — одна сетка цен</h2>
+          </div>
+          <div style="color:var(--muted); font-size:14px;">Выбранная длительность: <strong style="color:var(--lime);" id="selDurTxt">60 минут · 2 100 ₽</strong></div>
+        </div>
+
+        <div class="tech-grid" id="techGrid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="matrix">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Прозрачный прайс</div>
+            <h2>Полная матрица стоимости</h2>
+          </div>
+        </div>
+        <div class="matrix-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Вид массажа</th>
+                <th>30 мин</th>
+                <th>45 мин</th>
+                <th>60 мин</th>
+                <th>90 мин</th>
+                <th>120 мин</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="name">Расслабляющий массаж</td><td class="num">1 200 ₽</td><td class="num">1 800 ₽</td><td class="num">2 100 ₽</td><td class="num">2 500 ₽</td><td class="num">3 100 ₽</td></tr>
+              <tr><td class="name">Спортивный массаж</td><td class="num">1 200 ₽</td><td class="num">1 800 ₽</td><td class="num">2 100 ₽</td><td class="num">2 500 ₽</td><td class="num">3 100 ₽</td></tr>
+              <tr><td class="name">Антицеллюлитный массаж</td><td class="num">1 200 ₽</td><td class="num">1 800 ₽</td><td class="num">2 100 ₽</td><td class="num">2 500 ₽</td><td class="num">3 100 ₽</td></tr>
+              <tr><td class="name">Лимфодренажный массаж</td><td class="num">1 200 ₽</td><td class="num">1 800 ₽</td><td class="num">2 100 ₽</td><td class="num">2 500 ₽</td><td class="num">3 100 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-sec" id="contacts">
+      <div class="wrap">
+        <div class="c-box">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Центр Екатеринбурга</div>
+            <h2 class="oswald" style="font-size:38px; margin:0 0 8px;">Улица Попова, 2</h2>
+            <div style="color:var(--muted);">Телефон для записи: <a href="tel:+79937758455" style="color:var(--ink); font-weight:700;">+7 (993) 775-84-55</a> · Рейтинг 5.0 на 2ГИС (42 отзыва)</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="tel:+79937758455" class="btn">Позвонить</a>
+            <a href="https://2gis.ru/ekaterinburg/firm/70000001115592360" target="_blank" rel="noopener" class="btn btn-ghost">Построить маршрут в 2ГИС</a>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:26px;">© Студия массажа ПроМнем · Екатеринбург, ул. Попова, 2</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <a href="https://2gis.ru/ekaterinburg/firm/70000001115592360" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">2ГИС</a>
+    <a href="tel:+79937758455" class="btn btn-sm">Позвонить и записаться</a>
+  </div>
+
+  <script>
+    const TECHS = [
+      { n: "01", title: "Расслабляющий массаж", desc: "Мягкая глубокая проработка для снятия стресса, напряжения в шее и спине, восстановления сна и нервной системы." },
+      { n: "02", title: "Спортивный массаж", desc: "Интенсивная работа с мышцами и связками: ускоряет восстановление после тренировок, убирает забитость и триггерные точки." },
+      { n: "03", title: "Антицеллюлитный массаж", desc: "Прицельная проработка проблемных зон для выравнивания рельефа, тонуса кожи и коррекции контуров тела." },
+      { n: "04", title: "Лимфодренажный массаж", desc: "Запускает естественный отток лимфы, убирает отёчность, тяжесть в ногах и чувство усталости." }
+    ];
+
+    let curMin = "60", curPrice = "2 100 ₽";
+
+    function renderTechs() {
+      document.getElementById("selDurTxt").textContent = `${curMin} минут · ${curPrice}`;
+      document.getElementById("techGrid").innerHTML = TECHS.map(t => `
+        <article class="tech-card">
+          <div>
+            <span class="t-num">${t.n}</span>
+            <h3>${t.title}</h3>
+            <p>${t.desc}</p>
+          </div>
+          <div class="t-foot">
+            <div><span style="font-size:12px; color:var(--muted); display:block;">${curMin} минут</span><span class="t-price">${curPrice}</span></div>
+            <a href="tel:+79937758455" class="btn btn-ghost btn-sm">Записаться</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("durPills").addEventListener("click", e => {
+      const b = e.target.closest(".dp");
+      if (!b) return;
+      document.querySelectorAll(".dp").forEach(x => x.classList.toggle("active", x === b));
+      curMin = b.dataset.m;
+      curPrice = b.dataset.p;
+      document.getElementById("cDur").textContent = `Любая техника · ${curMin} минут`;
+      document.getElementById("cPrice").textContent = curPrice;
+      document.getElementById("cDesc").textContent = b.dataset.t;
+      renderTechs();
+    });
+
+    renderTechs();
+  </script>
+</body>
+</html>
